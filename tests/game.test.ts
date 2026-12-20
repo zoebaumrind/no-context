@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { act,makePlayer,makeRoom,joinRoom,view } from "../lib/game";
+import { decoyNames } from "../lib/prompts";
 for(const n of [2,3,8]){
  const ps=Array.from({length:n},(_,i)=>makePlayer("buddy"+i,"✿",""));
  const r=makeRoom("ABC123",ps[0]);for(const p of ps.slice(1))joinRoom(r,p);
@@ -33,4 +34,13 @@ for(const n of [2,3,8]){
  assert.equal(g.length,3);assert.equal(new Set(g.map(x=>x.name)).size,3);
  assert(g.every(x=>x.name!=="jess.xo"&&x.name!=="maya"&&x.avatar));
  console.log("PASS: two-player decoys",g.map(x=>x.name).join(", "));
+}
+{
+ // Decoys copy the real players' naming style.
+ const r=makeRoom("DAD123",makePlayer("Mark","✿",""));joinRoom(r,makePlayer("Zoe","★",""));act(r,r.players[0],{action:"start"});
+ const g=view(r,r.players[0]).ghosts.map(x=>x.name);
+ assert(g.every(n=>/^[A-Z][a-z]+$/.test(n)),"plain capitalized names: "+g);
+ const r2=makeRoom("SCR123",makePlayer("sk8r_boi","✿",""));joinRoom(r2,makePlayer("xx.zoe.xx","★",""));act(r2,r2.players[0],{action:"start"});
+ assert(view(r2,r2.players[0]).ghosts.every(x=>decoyNames.includes(x.name)),"screen-name style");
+ console.log("PASS: decoys match naming style",g.join(", "));
 }

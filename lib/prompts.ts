@@ -80,6 +80,12 @@ export const decoyNames = [
   "rachel.k","tyler.d","emmaaa_b","jakeyy","nat.ali","gracieee","mattyp_","bella_rose3",
   "chrisss","ally.cat","dani.o","lukeee_","hannahbanana","jordyn.m","kev_in","sophie.lou",
 ];
+/** Plain first names, for when real players just type their name ("mark", "Zoe"). */
+export const decoyFirstNames = [
+  "jen","mike","lisa","dave","sarah","chris","amy","steve","kate","rob","beth","dan",
+  "emily","matt","laura","nick","megan","tom","julie","alex","rachel","kevin","molly","josh",
+  "anna","ben","claire","greg","nina","paul","tess","sam",
+];
 export const decoyStatuses = [
   "brb shower","at work ugh","dont text me","sleeping (lie)","eating","in class probably",
   "","","on the phone","be right back","gym","ask me later",

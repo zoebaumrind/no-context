@@ -1,4 +1,4 @@
-import { prompts, promptCategory, categoryPrompts, categories, decoyNames, decoyStatuses } from "./prompts";
+import { prompts, promptCategory, categoryPrompts, categories, decoyNames, decoyFirstNames, decoyStatuses } from "./prompts";
 export type Player={id:string,token:string,name:string,avatar:string,status:string,score:number};
 type Entry={id:string,author:string,text:string};
 type Round={prompt:number,answers:Record<string,string>,entries:Entry[],votes:Record<string,Record<string,string>>,points:Record<string,number>};
@@ -9,7 +9,28 @@ export const avatars=["✿","★","☻","♥","☾","♫","✦","♞"];
 export const ghostNames=["deleted_user","unknown.exe","404notfound"];
 const rand=(n:number)=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
 // Three believable decoy buddies per game, never sharing a name with a real player.
-export function pickDecoys(players:Player[]):Decoy[]{const taken=new Set(players.map(p=>p.name.toLowerCase()));const names=shuffle(decoyNames.filter(n=>!taken.has(n))).slice(0,3);const icons=shuffle(avatars);const statuses=shuffle(decoyStatuses);return names.map((name,i)=>({name,avatar:icons[i],status:statuses[i]}))}
+// Each decoy copies the naming style of one of the real players, so if your dad signs
+// on as "Mark", the decoys look like "Jen" and "Steve", not "sk8rgrl04".
+const LETTERS="ABCDEFGHJKLMNPRSTW";
+const root=(n:string)=>n.toLowerCase().replace(/[^a-z]/g,"").slice(0,4);
+function take(list:string[],used:Set<string>){while(list.length){const n=list.pop()!;if(!used.has(root(n))){used.add(root(n));return n}}}
+function styleLike(model:string,pools:{first:string[],handle:string[],used:Set<string>}):string{
+ const words=model.trim().split(/\s+/);
+ const plain=words.length<=2&&words.every(w=>/^[\p{L}'-]+$/u.test(w));
+ if(!plain)return take(pools.handle,pools.used)??take(pools.first,pools.used)!;
+ let n=take(pools.first,pools.used)??take(pools.handle,pools.used)!;
+ if(model===model.toUpperCase()&&model!==model.toLowerCase())n=n.toUpperCase();
+ else if(/^\p{Lu}/u.test(model))n=n.charAt(0).toUpperCase()+n.slice(1);
+ if(words.length===2){const i=LETTERS[rand(LETTERS.length)];n+=" "+(words[1].length===1||/^\p{Lu}$/u.test(words[1].charAt(0))?i:i.toLowerCase())}
+ return n;
+}
+export function pickDecoys(players:Player[]):Decoy[]{
+ const taken=new Set(players.map(p=>p.name.toLowerCase().split(/\s+/)[0]));
+ const pools={used:new Set(players.map(p=>root(p.name))),first:shuffle(decoyFirstNames.filter(n=>!taken.has(n))),handle:shuffle(decoyNames.filter(n=>!taken.has(n)))};
+ const models=shuffle(players.map(p=>p.name));const icons=shuffle(avatars);const statuses=shuffle(decoyStatuses);
+ const away=players.some(p=>p.status);
+ return [0,1,2].map(i=>({name:styleLike(models[i%models.length],pools),avatar:icons[i],status:away?statuses[i]:""}));
+}
 export const decoysOf=(r:Room):Decoy[]=>r.decoys??ghostNames.map(name=>({name,avatar:"♱",status:""}));
 // Phones auto-capitalize the first letter about half the time; match that so decoys blend in.
 const typed=(t:string)=>rand(2)?t.charAt(0).toUpperCase()+t.slice(1):t;
