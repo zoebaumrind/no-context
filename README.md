@@ -4,7 +4,7 @@
 
 An original, browser-based party game for 2–8 friends, inspired by the look and feel of early-2000s instant messaging.
 
-[Play the original ChatGPT Sites demo](https://no-context-party.stormyscarf15.chatgpt.site/)
+[Play no context!](https://no-context-game.netlify.app)
 
 ![The no context! sign-on screen, with illustrated buddy icons, pastel desktop and anonymous messages](docs/game-screenshot.jpg)
 
@@ -126,7 +126,7 @@ netlify.toml                Build and publish settings
 
 ## Hosting
 
-This version runs on Netlify (Functions + Blobs). The original demo was hosted on ChatGPT Sites with a Cloudflare Worker and D1. GitHub Pages alone can't run the multiplayer backend.
+This version runs on Netlify (Functions + Blobs) at [no-context-game.netlify.app](https://no-context-game.netlify.app). The original demo was hosted on ChatGPT Sites with a Cloudflare Worker and D1. GitHub Pages alone can't run the multiplayer backend.
 
 ## Credits
 
