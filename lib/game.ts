@@ -1,10 +1,18 @@
-import { prompts, promptCategory, categoryPrompts, categories } from "./prompts";
+import { prompts, promptCategory, categoryPrompts, categories, decoyNames, decoyStatuses } from "./prompts";
 export type Player={id:string,token:string,name:string,avatar:string,status:string,score:number};
 type Entry={id:string,author:string,text:string};
 type Round={prompt:number,answers:Record<string,string>,entries:Entry[],votes:Record<string,Record<string,string>>,points:Record<string,number>};
-export type Room={code:string,host:string,players:Player[],phase:"lobby"|"write"|"vote"|"reveal"|"finish",round:number,prompts:number[],current:Round|null,salt?:string,game?:number};
+export type Decoy={name:string,avatar:string,status:string};
+export type Room={code:string,host:string,players:Player[],phase:"lobby"|"write"|"vote"|"reveal"|"finish",round:number,prompts:number[],current:Round|null,salt?:string,game?:number,decoys?:Decoy[]};
 export const avatars=["✿","★","☻","♥","☾","♫","✦","♞"];
+// Fallback for rooms created before decoys got random screen names.
 export const ghostNames=["deleted_user","unknown.exe","404notfound"];
+const rand=(n:number)=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
+// Three believable decoy buddies per game, never sharing a name with a real player.
+export function pickDecoys(players:Player[]):Decoy[]{const taken=new Set(players.map(p=>p.name.toLowerCase()));const names=shuffle(decoyNames.filter(n=>!taken.has(n))).slice(0,3);const icons=shuffle(avatars);const statuses=shuffle(decoyStatuses);return names.map((name,i)=>({name,avatar:icons[i],status:statuses[i]}))}
+export const decoysOf=(r:Room):Decoy[]=>r.decoys??ghostNames.map(name=>({name,avatar:"♱",status:""}));
+// Phones auto-capitalize the first letter about half the time; match that so decoys blend in.
+const typed=(t:string)=>rand(2)?t.charAt(0).toUpperCase()+t.slice(1):t;
 export function shuffle<T>(a:T[]):T[]{const b=[...a];for(let i=b.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[b[i],b[j]]=[b[j],b[i]]}return b}
 // Each game gets one prompt from every category plus one wildcard, in random order.
 export function pickPrompts():number[]{const chosen=categoryPrompts.map(list=>shuffle(list)[0]);const rest=shuffle(prompts.map((_,i)=>i).filter(i=>!chosen.includes(i)));return shuffle([...chosen,rest[0]])}
@@ -18,11 +26,11 @@ function startRound(r:Room){r.round++;r.phase="write";r.current={prompt:r.prompt
 // Entry ids are derived from a secret per-room salt, so every server instance that
 // builds the voting list for a round produces the same ids (authors stay hidden).
 function entryId(r:Room,author:string){const t=(r.salt??r.code)+"|"+(r.game??0)+"|"+r.round+"|"+author;let h1=0x811c9dc5,h2=0x1b873593;for(let i=0;i<t.length;i++){const ch=t.charCodeAt(i);h1=Math.imul(h1^ch,16777619);h2=Math.imul(h2^ch,2246822519)}return (h1>>>0).toString(16).padStart(8,"0")+(h2>>>0).toString(16).padStart(8,"0")}
-function toVote(r:Room){const c=r.current!;const entries=Object.entries(c.answers).map(([author,text])=>({id:entryId(r,author),author,text}));if(r.players.length===2)prompts[c.prompt].slice(1).forEach((text,i)=>entries.push({id:entryId(r,"ghost"+i),author:"ghost"+i,text}));c.entries=shuffle(entries);r.phase="vote"}
+function toVote(r:Room){const c=r.current!;const entries=Object.entries(c.answers).map(([author,text])=>({id:entryId(r,author),author,text}));if(r.players.length===2)prompts[c.prompt].slice(1).forEach((text,i)=>entries.push({id:entryId(r,"ghost"+i),author:"ghost"+i,text:typed(text)}));c.entries=shuffle(entries);r.phase="vote"}
 function reveal(r:Room){const c=r.current!;for(const p of r.players){let points=0;const v=c.votes[p.id]??{};for(const e of c.entries){if(e.author!==p.id&&!e.author.startsWith("ghost")&&v[e.id]===e.author)points++}c.points[p.id]=points;p.score+=points}r.phase="reveal"}
 export function act(r:Room,p:Player,a:any){
  if(a.action==="leave"){if(r.phase!=="lobby")throw Error("You can sign off after the game.");r.players=r.players.filter(x=>x.id!==p.id);if(p.id===r.host)r.host=r.players[0]?.id??"";return}
- if(a.action==="start"){if(p.id!==r.host||r.phase!=="lobby")throw Error("Only the host can start.");if(r.players.length<2)throw Error("Invite at least one friend.");startRound(r);return}
+ if(a.action==="start"){if(p.id!==r.host||r.phase!=="lobby")throw Error("Only the host can start.");if(r.players.length<2)throw Error("Invite at least one friend.");r.decoys=r.players.length===2?pickDecoys(r.players):[];startRound(r);return}
  if(a.action==="next"){if(p.id!==r.host||r.phase!=="reveal")throw Error("Wait for the host.");if(r.round===5)r.phase="finish";else startRound(r);return}
  if(a.action==="restart"){if(p.id!==r.host||r.phase!=="finish")throw Error("Wait for the host.");r.players.forEach(x=>x.score=0);r.round=0;r.prompts=pickPrompts();r.current=null;r.phase="lobby";r.game=(r.game??0)+1;return}
  if(a.round!==r.round)throw Error("This round has already ended.");
@@ -36,5 +44,5 @@ export function act(r:Room,p:Player,a:any){
 }
 export function view(r:Room,p:Player){
  const c=r.current;const show=r.phase==="reveal"||r.phase==="finish";
- return {code:r.code,host:r.host,me:p.id,players:r.players.map(({token,...x})=>x),phase:r.phase,round:r.round,ghosts:r.players.length===2?ghostNames:[],prompt:c?prompts[c.prompt][0]:null,category:c?categories[promptCategory[c.prompt]]:null,submitted:c?Object.keys(c.answers):[],voted:c?Object.keys(c.votes):[],ownAnswer:c?.answers[p.id]??"",entries:c&&r.phase!=="write"?c.entries.filter(e=>show||e.author!==p.id).map(e=>show?e:{id:e.id,text:e.text}):[],myVotes:c?.votes[p.id]??{},points:show?c?.points??{}:{},totalRounds:5}
+ return {code:r.code,host:r.host,me:p.id,players:r.players.map(({token,...x})=>x),phase:r.phase,round:r.round,ghosts:r.players.length===2&&r.phase!=="lobby"?decoysOf(r):[],prompt:c?prompts[c.prompt][0]:null,category:c?categories[promptCategory[c.prompt]]:null,submitted:c?Object.keys(c.answers):[],voted:c?Object.keys(c.votes):[],ownAnswer:c?.answers[p.id]??"",entries:c&&r.phase!=="write"?c.entries.filter(e=>show||e.author!==p.id).map(e=>show?e:{id:e.id,text:e.text}):[],myVotes:c?.votes[p.id]??{},points:show?c?.points??{}:{},totalRounds:5}
 }

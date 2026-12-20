@@ -23,3 +23,14 @@ for(const n of [2,3,8]){
  act(r,ps[0],{action:"restart"});assert.equal(r.phase,"lobby");assert(ps.every(p=>p.score===0));
  console.log("PASS: five full rounds, privacy and scoring,",n,"players");
 }
+{
+ // Two-player decoys get believable, unique screen names that never clash with a real player.
+ const a=makePlayer("jess.xo","✿",""),b=makePlayer("maya","★","");
+ const r=makeRoom("XYZ789",a);joinRoom(r,b);
+ assert.equal(view(r,a).ghosts.length,0); // decoys are picked when the game starts
+ act(r,a,{action:"start"});
+ const g=view(r,a).ghosts;
+ assert.equal(g.length,3);assert.equal(new Set(g.map(x=>x.name)).size,3);
+ assert(g.every(x=>x.name!=="jess.xo"&&x.name!=="maya"&&x.avatar));
+ console.log("PASS: two-player decoys",g.map(x=>x.name).join(", "));
+}

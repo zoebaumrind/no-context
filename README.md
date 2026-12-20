@@ -29,7 +29,7 @@ I took that brief further: an original concept and aesthetic, a 40-prompt questi
 4. Match each anonymous response to its author.
 5. Earn one point per correct guess. After five rounds, the highest score wins.
 
-With two players, three fictional ghost accounts submit plausible, prewritten decoys, and each player picks their friend's answer out of four options. With three or more players, only real answers are used.
+With two players, three decoy buddies (random, believable screen names each game) slip in prewritten answers written to sound like a real friend typing, and each player taps their friend's answer out of four options. One tap locks it in. With three or more players, only real answers are used.
 
 ![A round in progress: an absurd hypothetical prompt waiting for anonymous answers](docs/round-screenshot.png)
 
@@ -48,7 +48,8 @@ Every prompt uses the same mechanic; only the subject changes. The game has 40 p
 
 - A nostalgic chat-room aesthetic using lavender, bubblegum pink, sky blue and acid lime.
 - Retro dialogue windows, custom buddy icons, away messages, and animated identity reveals.
-- Responsive layouts for laptop and mobile browsers; optional synthesized notification sounds.
+- Responsive layouts for laptop and mobile browsers; synthesized AIM-style sounds (on by default, toggle in the top bar).
+- Motion throughout: screens slide in between phases, prompts pop, messages stagger in, scores bump when they change.
 - A single mechanic and simple scoring, rather than a collection of minigames.
 - Each prompt card is tagged with its category file name, in keeping with the desktop theme.
 
@@ -108,7 +109,7 @@ src/
   main.tsx                  App entry point
 lib/
   game.ts                   Game rules, scoring and data visibility
-  prompts.ts                Prompt categories, questions and ghost answers
+  prompts.ts                Prompt categories, questions, decoy answers and names
 netlify/functions/
   game.ts                   Multiplayer room API
 tests/game.test.ts          Game logic tests
@@ -121,7 +122,7 @@ netlify.toml                Build and publish settings
 - A player who leaves during a round may interrupt the game; add a host-controlled skip or reconnection flow.
 - Test on more physical phones and with larger groups of real players.
 - Add more prompts, let the host choose categories, add new avatar choices and accessibility checks.
-- Ghost answers are curated, not live AI-generated.
+- Decoy answers are curated, not live AI-generated.
 - The public demo is built for casual play, not large-scale production use. Room content is stored server-side; avoid submitting sensitive personal information.
 
 ## Hosting
