@@ -12,6 +12,12 @@ An original, browser-based party game for 2–8 friends, inspired by the look an
 
 What if a group chat became a game of guessing who your friends really are? Players invent funny answers, try to imitate each other, and identify the people behind anonymous messages. The game explores how shared cultural references, humor and friendship can make a simple prompt entertaining.
 
+## Origin
+
+This project started as my entry for Handshake's [Create a Multiplayer Game](https://app.joinhandshake.com/learn/create-a-multiplayer-game-8d7d59b5/mission_step_cmssgy0di000y1ztkbjrpbt5r) mission. The challenge: build a game that people on separate devices can play together, with rules a new player can follow without explanation, live at a public URL.
+
+I took that brief further: an original concept and aesthetic, a 40-prompt question bank organized into four categories, a strategy layer for how players answer, and a multiplayer backend built to handle everyone acting at once.
+
 ## How to play
 
 1. Choose a screen name, buddy icon and optional away message.
@@ -124,6 +130,6 @@ This version runs on Netlify (Functions + Blobs). The original demo was hosted o
 
 ## Credits
 
-Concept, creative direction and gameplay design: Zoe Baumrind. Built collaboratively with ChatGPT, iterating on the rules, aesthetic, multiplayer implementation and testing; ported to Netlify with Claude.
+Concept, creative direction and gameplay design: Zoe Baumrind. Created in response to the Handshake [Create a Multiplayer Game](https://app.joinhandshake.com/learn/create-a-multiplayer-game-8d7d59b5/mission_step_cmssgy0di000y1ztkbjrpbt5r) mission. Built collaboratively with ChatGPT, iterating on the rules, aesthetic, multiplayer implementation and testing; ported to Netlify with Claude.
 
 Third-party tooling is credited under its respective licenses. No project-wide open-source license has been selected.
