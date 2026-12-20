@@ -1,0 +1,30 @@
+{
+  "name": "no-context",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A nostalgic multiplayer anonymous-message party game.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "vite build",
+    "test": "tsx tests/game.test.ts",
+    "typecheck": "tsc --noEmit",
+    "dev": "vite --port 5173 --strictPort"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6"
+  }
+}
