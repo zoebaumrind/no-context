@@ -4,7 +4,7 @@
 
 An original, browser-based party game for 2–8 friends, inspired by the look and feel of early-2000s instant messaging.
 
-[Play no context!](https://no-context-game.netlify.app)
+**[▶ Play it now at no-context-game.netlify.app](https://no-context-game.netlify.app)**. Grab a friend on another device and share the room code.
 
 ![The no context! sign-on screen, with illustrated buddy icons, pastel desktop and anonymous messages](docs/game-screenshot.jpg)
 
@@ -76,13 +76,9 @@ The server owns the room, game phases, randomized question order, anonymous answ
 
 Concurrency: the moments when everyone acts at once (joining, answering, voting) each write their own record with `onlyIfNew`, so no player can overwrite another. Every request merges any missing records into the shared room state and saves it with `onlyIfMatch`. If a merge is ever lost, the next poll repairs it from the per-player records.
 
-## Publish on Netlify
+## Deploy
 
-1. Go to https://app.netlify.com/drop and sign in (free account).
-2. Drag in `netlify-ready-game.zip` (or the unzipped folder). Netlify installs dependencies and runs `npm run build` automatically.
-3. Wait for the status to turn green, open the URL, and play with a friend on another device.
-
-No GitHub, Terminal, environment variables, API keys or database setup required. Netlify Blobs is provisioned automatically.
+Hosted on Netlify, which runs `npm run build` and publishes `dist` (see `netlify.toml`). Netlify Blobs is provisioned automatically, so there are no environment variables, API keys or database to set up.
 
 ## Run locally (optional)
 
@@ -126,7 +122,7 @@ netlify.toml                Build and publish settings
 
 ## Hosting
 
-This version runs on Netlify (Functions + Blobs) at [no-context-game.netlify.app](https://no-context-game.netlify.app). The original demo was hosted on ChatGPT Sites with a Cloudflare Worker and D1. GitHub Pages alone can't run the multiplayer backend.
+This version runs on Netlify (Functions + Blobs). The original demo was hosted on [ChatGPT Sites](https://no-context-party.stormyscarf15.chatgpt.site/) with a Cloudflare Worker and D1. GitHub Pages alone can't run the multiplayer backend.
 
 ## Credits
 
