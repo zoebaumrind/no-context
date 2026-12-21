@@ -27,11 +27,17 @@ I took that brief further: an original concept and aesthetic, a 40-prompt questi
    - **Impersonate another player** so everyone pins your answer on them.
    - **Go completely off the rails** so your answer is impossible to predict.
 4. Match each anonymous response to its author.
-5. Earn one point per correct guess. After five rounds, the highest score wins.
+5. Earn one point per correct guess, plus one point for every friend who guesses wrong about your answer. After five rounds, the highest score wins, and the final screen hands out awards: best detective, most mysterious and open book.
 
-With two players, three decoy buddies (random, believable screen names each game) slip in prewritten answers written to sound like a real friend typing, and each player taps their friend's answer out of four options. One tap locks it in. With three or more players, only real answers are used.
+With two players, three decoy buddies slip in prewritten answers. Their names copy the real players' style (if your dad signs on as "Mark", the decoys look like "Jen" and "Steve"), and their answers are written to sound like a friend typing, picked at random from six per question. Each player taps their friend's answer out of four options; one tap locks it in. With three or more players, only real answers are used.
 
-![A round in progress: an absurd hypothetical prompt waiting for anonymous answers](docs/round-screenshot.png)
+The reveal shows who guessed what ("Mark guessed you", "Jamie fell for it"), so the best moment of the round happens out loud.
+
+![A two-player round: writing an answer, picking your friend's message out of four, and the reveal](docs/round.gif)
+
+| The reveal | The final screen |
+| --- | --- |
+| ![Reveal screen showing each answer's author and who guessed what](docs/reveal-screenshot.png) | ![Game over screen with awards and the final scoreboard](docs/awards-screenshot.png) |
 
 ## Prompt categories
 
@@ -50,6 +56,8 @@ Every prompt uses the same mechanic; only the subject changes. The game has 40 p
 - Retro dialogue windows, custom buddy icons, away messages, and animated identity reveals.
 - Responsive layouts for laptop and mobile browsers; synthesized AIM-style sounds (on by default, toggle in the top bar).
 - Motion throughout: screens slide in between phases, prompts pop, messages stagger in, scores bump when they change.
+- Every player gets their own buddy icon, and invite links unfurl with a custom preview card in group chats.
+- Refreshing drops you back into your game; closing the tab offers a one-tap rejoin.
 - A single mechanic and simple scoring, rather than a collection of minigames.
 - Each prompt card is tagged with its category file name, in keeping with the desktop theme.
 
@@ -119,7 +127,8 @@ netlify.toml                Build and publish settings
 
 ## Current limitations and next steps
 
-- A player who leaves during a round may interrupt the game; add a host-controlled skip or reconnection flow.
+- If someone goes quiet mid-round, the host can skip ahead after 20 seconds (anyone can after 60), but there's no way yet to remove a player from a game in progress.
+
 - Test on more physical phones and with larger groups of real players.
 - Add more prompts, let the host choose categories, add new avatar choices and accessibility checks.
 - Decoy answers are curated, not live AI-generated.

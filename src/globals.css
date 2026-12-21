@@ -62,3 +62,19 @@ button{transition:transform .12s var(--ease),box-shadow .12s var(--ease),backgro
 .buddy-row.decoy strong{color:#5d4f72}
 .lobby-icons{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .lobby-icons .buddy-avatar{animation:cardIn .45s var(--spring) both}
+
+/* rejoin, skip, guess chips, awards */
+.rejoin{display:flex;align-items:center;gap:10px;background:#eef6dc;border:1px solid #a9b97c;border-radius:6px;padding:10px 12px}
+.rejoin div{flex:1;min-width:0}.rejoin strong{display:block;font-size:14px}.rejoin small{color:#5f6b47;font-size:12px}
+.rejoin .primary{min-height:34px;padding:6px 12px;font-size:13px}
+.link{border:0;background:transparent;font-size:20px;line-height:1;padding:2px 4px;color:#6e6185;box-shadow:none}
+.skip-box{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fff6e3;border:1px dashed #d9bd85;border-radius:5px;padding:9px 12px;font-size:13px;color:#6e4e24}
+.guess-chips{display:flex;flex-wrap:wrap;gap:6px;animation:fade .4s both}
+.chip{font:600 11px monospace;border-radius:20px;padding:2px 9px;border:1px solid}
+.chip.right{background:#eaf5dc;border-color:#a7c48a;color:#3f6b2f}
+.chip.wrong{background:#fde8ef;border-color:#e2a9bd;color:#8c3a59}
+.awards{display:grid;gap:8px;width:100%;max-width:400px;margin:4px 0 6px}
+.award{display:flex;align-items:center;gap:11px;text-align:left;background:#fff;border:1px solid #c9b6e0;border-radius:6px;padding:9px 11px;box-shadow:2px 3px #e3d8f1}
+.award-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pink);border:1px solid #9c7fb8;font-weight:900;font-size:18px;flex-shrink:0}
+.award small{display:block;font:700 11px monospace;color:#7952a0;letter-spacing:.5px;text-transform:uppercase}
+.award strong{display:block;font-size:15px;overflow-wrap:anywhere}.award em{font-style:normal;font-size:12px;color:#766687}
