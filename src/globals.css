@@ -3,3 +3,78 @@
 @media(max-width:760px){.brand-side h1{font-size:clamp(65px,21vw,100px);letter-spacing:-.065em}}
 
 .category-tag{float:right;font:600 11px monospace;color:#57438b;background:#efe8fd;border:1px solid #c9bbe8;border-radius:4px;padding:1px 7px;margin-left:8px}.strategies{margin:6px 0 4px;padding-left:18px}.strategies li{margin:3px 0}
+
+/* ---------- motion & polish ---------- */
+:root{--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+@keyframes stageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes cardIn{0%{opacity:0;transform:scale(.94) rotate(-.6deg)}60%{opacity:1;transform:scale(1.015)}100%{transform:none}}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.35);background:var(--lime)}100%{transform:scale(1)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes float{50%{transform:translateY(-7px) rotate(var(--r,0deg))}}
+@keyframes wiggle{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) scale(1.06)}}
+@keyframes shake{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+@keyframes lockPulse{0%{box-shadow:0 0 0 0 #9b74c9aa}100%{box-shadow:0 0 0 10px #9b74c900}}
+@keyframes points{0%{opacity:0;transform:scale(.3) rotate(-15deg)}70%{transform:scale(1.2) rotate(4deg)}100%{opacity:1;transform:none}}
+
+.stage{display:flex;flex-direction:column;gap:15px;animation:stageIn .42s var(--ease) both}
+.prompt-card{animation:cardIn .5s var(--spring) both}
+.pop-in{animation:popIn .38s var(--ease) both}
+.sent-box,.compose{animation:popIn .3s var(--ease) both}
+.error{animation:shake .35s both}
+.window.login{animation:popIn .55s var(--ease) both}
+.bubble{animation:popIn .45s var(--ease) both}.bubble.first{animation-delay:.25s}.bubble.second{animation-delay:.75s}.bubble.third{animation-delay:1.25s}
+.sticker-one{--r:12deg;animation:float 4s ease-in-out infinite}.sticker-two{--r:-12deg;animation:float 5s ease-in-out .8s infinite}
+.hero-icon{animation:wiggle 2.6s ease-in-out infinite}
+.modal-overlay{animation:fade .2s both}.modal{animation:cardIn .35s var(--spring) both}
+
+/* buttons feel pressable */
+button{transition:transform .12s var(--ease),box-shadow .12s var(--ease),background .15s,opacity .2s}
+.primary:active:not(:disabled),.secondary:active:not(:disabled){transform:translate(2px,3px);box-shadow:0 0 #493766}
+.top-actions button:active,.small-button:active,.avatar-options button:active{transform:translateY(1px) scale(.96)}
+@media(hover:hover){.avatar-options button:hover{transform:translateY(-2px)}}
+.avatar-options button.chosen{transform:scale(1.08)}
+.big-buddy{transition:background .25s}
+
+/* progress fills smoothly */
+.progress span{transition:background .6s var(--ease)}
+
+/* picking (two players) */
+.message{transition:transform .18s var(--ease),box-shadow .18s var(--ease),opacity .3s,border-color .2s,background .2s}
+@media(hover:hover){.message.pickable:hover{transform:translateY(-2px);box-shadow:3px 4px #d5c7ec;border-color:#9a83c2}}
+.message.locked{border:2px solid #7753a7;background:#f1eaff;animation:popIn .38s var(--ease) both,lockPulse .7s ease-out}
+.message.dimmed{opacity:.45}
+.pick{white-space:nowrap;min-width:84px}
+@media(hover:hover){.pick:hover:not(:disabled){background:var(--lime)}}
+.pick.picked{background:#7753a7;color:white;border-color:#5a3e86;opacity:1}
+
+/* reveal */
+.reveal-banner{animation:cardIn .5s var(--spring) both}
+.reveal-banner .points{display:inline-block;animation:points .7s var(--spring) .15s both}
+.verdict{animation:fade .35s both}
+.decoy-tag{margin-left:8px;font:600 10px monospace;color:#7d6b93;background:#f1ecf7;border:1px solid #d6cbe3;border-radius:3px;padding:0 5px}
+
+/* buddy list */
+.buddy-row{animation:slideIn .35s var(--ease) both}
+.buddy-row small{transition:color .2s}
+.score{display:inline-block;animation:bump .5s var(--ease)}
+.buddy-row.decoy strong{color:#5d4f72}
+.lobby-icons{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.lobby-icons .buddy-avatar{animation:cardIn .45s var(--spring) both}
+
+/* rejoin, skip, guess chips, awards */
+.rejoin{display:flex;align-items:center;gap:10px;background:#eef6dc;border:1px solid #a9b97c;border-radius:6px;padding:10px 12px}
+.rejoin div{flex:1;min-width:0}.rejoin strong{display:block;font-size:14px}.rejoin small{color:#5f6b47;font-size:12px}
+.rejoin .primary{min-height:34px;padding:6px 12px;font-size:13px}
+.link{border:0;background:transparent;font-size:20px;line-height:1;padding:2px 4px;color:#6e6185;box-shadow:none}
+.skip-box{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fff6e3;border:1px dashed #d9bd85;border-radius:5px;padding:9px 12px;font-size:13px;color:#6e4e24}
+.guess-chips{display:flex;flex-wrap:wrap;gap:6px;animation:fade .4s both}
+.chip{font:600 11px monospace;border-radius:20px;padding:2px 9px;border:1px solid}
+.chip.right{background:#eaf5dc;border-color:#a7c48a;color:#3f6b2f}
+.chip.wrong{background:#fde8ef;border-color:#e2a9bd;color:#8c3a59}
+.awards{display:grid;gap:8px;width:100%;max-width:400px;margin:4px 0 6px}
+.award{display:flex;align-items:center;gap:11px;text-align:left;background:#fff;border:1px solid #c9b6e0;border-radius:6px;padding:9px 11px;box-shadow:2px 3px #e3d8f1}
+.award-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pink);border:1px solid #9c7fb8;font-weight:900;font-size:18px;flex-shrink:0}
+.award small{display:block;font:700 11px monospace;color:#7952a0;letter-spacing:.5px;text-transform:uppercase}
+.award strong{display:block;font-size:15px;overflow-wrap:anywhere}.award em{font-style:normal;font-size:12px;color:#766687}
